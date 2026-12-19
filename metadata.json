@@ -1,0 +1,6 @@
+{
+  "name": "HomeRole Interior",
+  "description": "Thoughtfully designed premium residential interiors for modern living in Sohna and Gurugram, Haryana, India. Modular kitchens, living rooms, wardrobes, and complete home interior solutions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

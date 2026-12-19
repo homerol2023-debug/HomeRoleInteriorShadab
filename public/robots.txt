@@ -1,0 +1,5 @@
+# robots.txt for HomeRole Interior
+User-agent: *
+Allow: /
+
+Sitemap: https://homeroleinterior.com/sitemap.xml
