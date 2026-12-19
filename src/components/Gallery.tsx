@@ -81,8 +81,9 @@ export const Gallery: React.FC = () => {
                   loading="lazy"
                   onError={(e) => {
                     const target = e.currentTarget;
-                    if (!target.src.includes('homerole_')) {
-                      target.src = '/src/assets/images/homerole_hero_living_room_1793082716569.jpg';
+                    if (!target.dataset.fallbackApplied) {
+                      target.dataset.fallbackApplied = 'true';
+                      target.src = './images/hero-living-room.jpg';
                     }
                   }}
                 />

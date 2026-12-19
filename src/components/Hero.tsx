@@ -67,18 +67,11 @@ export const Hero: React.FC<HeroProps> = ({ onBookConsultation, onExploreDesigns
           <div className="lg:col-span-6 relative">
             <div className="relative rounded-xs overflow-hidden border border-[#263D30]/10 shadow-lg bg-[#F5F1E9]">
               <img
-                src="/images/hero-living-room.jpg"
+                src="./images/hero-living-room.jpg"
                 alt="Contemporary luxury living room interior with oak fluted wall slats, plush beige sofa and warm ambient lighting"
                 className="w-full h-auto aspect-4/3 sm:aspect-16/10 lg:aspect-4/3 object-cover transition-transform duration-700 hover:scale-[1.02]"
                 loading="eager"
                 fetchPriority="high"
-                onError={(e) => {
-                  // Fallback to direct generated asset if public URL needs time to index
-                  const target = e.currentTarget;
-                  if (!target.src.includes('homerole_hero_living_room')) {
-                    target.src = '/src/assets/images/homerole_hero_living_room_1793082716569.jpg';
-                  }
-                }}
               />
               {/* Subtle architectural caption strip */}
               <div className="absolute bottom-0 inset-x-0 p-4 bg-gradient-to-t from-[#192B21]/80 via-[#192B21]/40 to-transparent text-[#FFFDF9] flex items-center justify-between text-xs">

@@ -43,10 +43,10 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     loading="lazy"
                     onError={(e) => {
-                      // Fallback image handling
                       const target = e.currentTarget;
-                      if (!target.src.includes('homerole_')) {
-                        target.src = '/src/assets/images/homerole_hero_living_room_1793082716569.jpg';
+                      if (!target.dataset.fallbackApplied) {
+                        target.dataset.fallbackApplied = 'true';
+                        target.src = './images/hero-living-room.jpg';
                       }
                     }}
                   />

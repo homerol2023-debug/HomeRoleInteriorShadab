@@ -33,6 +33,7 @@ Inspired by modern interior design customer experiences like HomeLane, with a di
 
 ```
 ├── public/
+│   ├── .htaccess            # Hostinger (LiteSpeed/Apache) caching, HTTPS & SPA routing
 │   ├── images/              # High-resolution interior photographs
 │   ├── favicon.svg          # Architectural brand icon
 │   ├── robots.txt           # Search engine directives
@@ -53,10 +54,11 @@ Inspired by modern interior design customer experiences like HomeLane, with a di
 │   │   ├── Testimonials.tsx
 │   │   ├── FAQ.tsx
 │   │   ├── ContactForm.tsx
+│   │   ├── SocialLinks.tsx
 │   │   ├── Footer.tsx
 │   │   └── WhatsAppButton.tsx
 │   ├── data/
-│   │   ├── siteConfig.ts     # Single source of truth for business details & WhatsApp
+│   │   ├── siteConfig.ts     # Single source of truth for business details, WhatsApp & socials
 │   │   ├── budgetConfig.ts   # Configurable rates & sq.ft formulas
 │   │   ├── services.ts       # 8 interior design services data
 │   │   ├── gallery.ts        # Categorized gallery inspiration data
@@ -75,15 +77,14 @@ Inspired by modern interior design customer experiences like HomeLane, with a di
 
 ## Business Owner Configuration Checklist
 
-Before going live, please review the single configuration file:
-👉 `src/data/siteConfig.ts`
+All editable business details live in one file:
+`src/data/siteConfig.ts`
 
-1. **WhatsApp Business Number:**
-   Replace `"REPLACE_WITH_YOUR_NUMBER"` with your actual WhatsApp phone number including country code without `+` or spaces (e.g. `"919876543210"`).
-2. **Email & Phone:**
-   If you have a dedicated business email or office landline, update `emailPlaceholder`.
-3. **Rates & Pricing Assumptions (Optional):**
-   In `src/data/budgetConfig.ts`, adjust the per-sq.ft rate ranges for Essential, Contemporary, or Premium tiers if your actual studio quotes differ.
+1. **WhatsApp Business Number:** Currently configured to `+91 9319929894` (`919319929894`).
+2. **Social Links:** Instagram, both Facebook pages, and YouTube are pre-configured in `socialLinks`.
+3. **Email & Location:** Update `emailPlaceholder` or `location` details anytime.
+4. **Budget Estimator Rates (Optional):** In `src/data/budgetConfig.ts`, adjust per-sq.ft rate ranges for Essential, Contemporary, or Premium tiers.
+5. **Domain SEO Files:** Once your live domain is connected, replace `https://homeroleinterior.com` in `public/robots.txt`, `public/sitemap.xml`, and OG image URLs in `index.html` with your actual domain.
 
 ---
 
@@ -91,49 +92,57 @@ Before going live, please review the single configuration file:
 
 Prerequisites: Node.js (v18+) and npm.
 
-1. Clone or download the repository.
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the Vite development server:
-   ```bash
-   npm run dev
-   ```
-4. Open [http://localhost:3000](http://localhost:3000) in your browser.
+```bash
+npm install
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
-## Production Build & Vercel Deployment
+## Build & Deploy on Hostinger
 
-The project is a standard Vite single-page application with zero server-side dependencies. It builds to the static `dist/` directory.
+This website builds into a pure static bundle in the `dist/` folder with **no backend, database, or environment variables required**.
 
-### Step 1: Test Build Locally
-```bash
-npm run build
-npm run preview
-```
-Ensure the build succeeds with zero errors and the static files are generated in `dist/`.
+### Option 1: Hostinger Shared Hosting (`public_html` Upload) — Recommended
 
-### Step 2: Push to GitHub
-```bash
-git init
-git add .
-git commit -m "Initial commit of HomeRole Interior website"
-git branch -M main
-git remote add origin https://github.com/<your-username>/homerole-interior.git
-git push -u origin main
-```
+1. **Build the site locally:**
+   ```bash
+   npm install
+   npm run build
+   ```
+2. **Prepare the upload zip:**
+   Open the `dist/` folder and make sure **hidden files** are visible so `.htaccess` is included. Select **everything inside `dist/`** (not the `dist` folder itself):
+   - `index.html`
+   - `.htaccess`
+   - `assets/`
+   - `images/`
+   - `favicon.svg`
+   - `robots.txt`
+   - `sitemap.xml`
+   Compress those items into a single `.zip` file (e.g. `homerole-site.zip`).
+3. **Upload in Hostinger hPanel:**
+   - Go to **Websites** → select your domain → **File Manager**.
+   - Open the **`public_html`** folder (delete Hostinger's default `default.php` if present).
+   - Click **Upload** and upload `homerole-site.zip`.
+   - Right-click the zip → **Extract** directly into `public_html`.
+   - Delete the uploaded `.zip` file after extracting.
+4. **Enable SSL (HTTPS):**
+   - In hPanel, go to **Security → SSL** and make sure **Free SSL** is active.
+   - The included `.htaccess` automatically handles HTTPS redirection, gzip compression, browser caching, and clean routing.
 
-### Step 3: Deploy to Vercel
-1. Log into your [Vercel](https://vercel.com/) account.
-2. Click **"Add New..."** > **"Project"**.
-3. Import your `homerole-interior` GitHub repository.
-4. Vercel automatically detects Vite:
-   - **Framework Preset:** `Vite`
+### Option 2: Hostinger Git / Web App Hosting (Auto-Deploy from GitHub)
+
+1. Push this project to a GitHub repository.
+2. In Hostinger hPanel, connect your GitHub repository with:
+   - **Framework / Preset:** `Vite` (or static React app)
+   - **Install Command:** `npm install`
    - **Build Command:** `npm run build`
    - **Output Directory:** `dist`
-   - **Install Command:** `npm install`
-5. Click **"Deploy"**.
-6. Once deployed, test your live production URL.
-7. Optional: In Vercel Project Settings > **Domains**, add your custom domain (e.g., `homeroleinterior.com`).
+3. Deploy and verify your live domain.
+
+### Also Works on Vercel / Netlify
+
+Because `dist/` is a standard Vite static build, you can also import the GitHub repository into Vercel or Netlify using `npm run build` and output directory `dist`.
+

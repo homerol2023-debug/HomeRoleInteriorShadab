@@ -35,14 +35,15 @@ export const About: React.FC = () => {
           <div className="lg:col-span-5 relative order-2 lg:order-1">
             <div className="relative rounded-xs overflow-hidden border border-[#263D30]/10 shadow-md bg-[#FFFDF9]">
               <img
-                src="/images/interior-styling.jpg"
+                src="./images/interior-styling.jpg"
                 alt="Refined interior details with natural stone textures, ceramic vessels and warm lighting"
                 className="w-full h-auto aspect-4/3 object-cover"
                 loading="lazy"
                 onError={(e) => {
                   const target = e.currentTarget;
-                  if (!target.src.includes('homerole_')) {
-                    target.src = '/src/assets/images/homerole_interior_styling_1793082739858.jpg';
+                  if (!target.dataset.fallbackApplied) {
+                    target.dataset.fallbackApplied = 'true';
+                    target.src = './images/hero-living-room.jpg';
                   }
                 }}
               />
